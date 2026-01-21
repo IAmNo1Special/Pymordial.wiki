@@ -48,3 +48,6 @@ else:
     print("⏳ BlueStacks is closed. Attempting to open...")
     controller.bluestacks.open()
 ```
+
+### 4. Next Steps
+Move on to [[Core Concepts]] to learn how to interact with UI elements!
