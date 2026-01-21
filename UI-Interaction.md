@@ -4,8 +4,8 @@ Pymordial provides three ways to "see" and interact with the screen.
 
 ### 1. Template Matching ([PymordialImage](file:///f:/Pymordial/src/pymordial/ui/image.py#12-67))
 Best for buttons, icons, or static graphics.
-*   **[og_resolution](file:///f:/Pymordial/tests/core/test_pymordial_element.py#107-116)**: Always provide the resolution where the screenshot was taken. Pymordial will automatically scale the image to match the current screen.
-*   **[confidence](file:///f:/Pymordial/tests/ui/test_pymordial_image.py#71-86)**: Values from `0.0` to `1.0`. Default is usually `0.7`.
+*   **`og_resolution`**: Always provide the resolution where the screenshot was taken. Pymordial will automatically scale the image to match the current screen.
+*   **`confidence`**: Values from `0.0` to `1.0`. Default is usually `0.7`.
 
 ```python
 start_btn = PymordialImage(
@@ -28,12 +28,3 @@ current_level = controller.read_text(controller.capture_screen())
 ### 3. Color Detection ([PymordialPixel](file:///f:/Pymordial/src/pymordial/ui/pixel.py#11-74))
 Ultra-fast. Best for checking state indicators (e.g., "Is the Health Bar green?").
 *   **[tolerance](file:///f:/Pymordial/src/pymordial/devices/ui_device.py#139-144)**: Allows for slight variations in color (useful for compressed streams).
-
-```python
-health_pixel = PymordialPixel(
-    label="health_full",
-    position=(100, 55),
-    pixel_color=(0, 255, 0),
-    tolerance=5
-)
-```
