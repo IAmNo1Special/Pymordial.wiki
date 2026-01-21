@@ -19,19 +19,15 @@ pip install pymordial
 1.  Install **BlueStacks 5**.
 2.  Open **Settings > Advanced**.
 3.  Enable **Android Debug Bridge (ADB)**.
-4.  (Optional) Run the built-in setup script to verify installation paths:
-    ```bash
-    uv run pypmordial-setup
-    ```
 
 ### 3. Your First Script
 Create a file named `hello_pymordial.py` and test the connection:
 
 ```python
-from pymordial import PymordialController
+from pymordial import PymordialBluestacksController
 
 # Initialize the controller
-controller = PymordialController()
+controller = PymordialBluestacksController()
 
 # Verify BlueStacks status
 if controller.bluestacks.is_ready():
@@ -48,6 +44,3 @@ else:
     print("⏳ BlueStacks is closed. Attempting to open...")
     controller.bluestacks.open()
 ```
-
-### 4. Next Steps
-Move on to [[Core Concepts]] to learn how to interact with UI elements!
